@@ -504,8 +504,8 @@ async def auth_callback(
 # Brute-force throttle: a process-local sliding window per client IP. Best-effort
 # defence-in-depth on top of the provider's constant-time verify (resets on restart).
 # Uses the ASGI peer; trusted proxy normalization must happen upstream.
-_PW_RATE_MAX_ATTEMPTS = 10
-_PW_RATE_WINDOW_SEC = 60.0
+_PW_RATE_MAX_ATTEMPTS = 5
+_PW_RATE_WINDOW_SEC = 3600.0
 _PW_RATE_MAX_BUCKETS = 4096
 _pw_attempts: OrderedDict[str, deque[float]] = OrderedDict()
 _pw_attempts_lock = threading.Lock()
